@@ -37,10 +37,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { ref: main }
       - uses: actions/download-artifact@v5
         with: { path: done }
       - run: |
           python3 heavy/bring.py join done
           git config user.name "Thinker"; git config user.email "thinker@users.noreply.github.com"
           git add heavy/places.json; git diff --cached --quiet && exit 0
-          git commit -m "Where the heavy files are"; git pull --rebase origin main; git push origin HEAD:main
+          git commit -m "Where the heavy files are"; git push origin HEAD:main
