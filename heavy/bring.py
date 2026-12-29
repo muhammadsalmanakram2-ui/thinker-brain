@@ -4,7 +4,7 @@ import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT, REPO, PIECE = Path(__file__).resolve().parent, os.environ.get("GITHUB_REPOSITORY", ""), 1_900_000_000
-gh = lambda *a: subprocess.run(["gh", *a, "-R", REPO], capture_output=True, text=True)
+gh = lambda *a, timeout=300: subprocess.run(["gh", *a, "-R", REPO], capture_output=True, text=True, timeout=timeout)
 
 
 class Stay(urllib.request.HTTPRedirectHandler):
@@ -39,41 +39,51 @@ def piece(url, a, b, to, h):
 
 
 def shelf(name):
-    """What lies in a release: {name: size}. The release is made when it isn't there yet."""
-    got = gh("release", "view", name, "--json", "assets")
+    """What lies in a release: {name: (size, fingerprint)}. The release is made when it isn't there yet."""
+    got = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{name}"], capture_output=True, text=True, timeout=120)
     if got.returncode:
         made = gh("release", "create", name, "--title", name.rsplit("-", 1)[0].title(), "--notes", "Open files that Thinker uses. Who made them and their licences: heavy/LICENCES.md", "--latest=false")
         assert not made.returncode, made.stderr
         return {}
-    return {a["name"]: a["size"] for a in json.loads(got.stdout)["assets"]}
+    return {a["name"]: (a["size"], a.get("digest") or "") for a in json.loads(got.stdout)["assets"] if a["state"] == "uploaded"}
+
+
+def bring(x, here, was):
+    """One file: here already, or fetched in pieces and laid on the shelf. A piece that lies there with the same fingerprint isn't sent again."""
+    url, s, work = x["url"], x["shelf"], Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+    size, mark = about(url); old = was.get(url)
+    if old and old["size"] == size and (not mark or old["sha256"] == mark) and all(here.get(n, ("",))[0] == k for n, k in old["parts"]):
+        print("here already:", x["name"], flush=True); return old
+    h, parts, cuts = hashlib.sha256(), [], list(range(0, size, PIECE)) + [size]
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        name = x["name"] + (f".{i + 1}" if len(cuts) > 2 else ""); f = work / name; f.unlink(missing_ok=True); t = time.time()
+        piece(url, a, b, f, h); mine = "sha256:" + hashlib.file_digest(open(f, "rb"), "sha256").hexdigest(); print(f"   {name}: fetched in {time.time() - t:.0f} s", flush=True)
+        for n in range(6):
+            if here.get(name) == (b - a, mine): break
+            t = time.time()
+            try:
+                up = gh("release", "upload", s, str(f), "--clobber", timeout=900); bad = up.stderr[-200:] if up.returncode else ""
+            except subprocess.TimeoutExpired: bad = "too slow"
+            if not bad: print(f"   {name}: sent in {time.time() - t:.0f} s", flush=True); break
+            print("   again:", bad, flush=True); time.sleep(10 * (n + 1))
+        else: raise SystemExit("could not send " + name)
+        f.unlink(); parts.append([name, b - a])
+    assert not mark or h.hexdigest() == mark, "not the maker's file: " + url
+    print(f"brought: {x['name']}, {size / 1e6:.1f} MB, {len(parts)} piece(s)", flush=True)
+    return {"size": size, "sha256": h.hexdigest(), "shelf": s, "parts": parts}
 
 
 def main():
-    listed, book = json.loads((ROOT / "list.json").read_text()), ROOT / "places.json"
-    was = json.loads(book.read_text())["files"] if book.exists() else {}
-    files, here, work = {}, {}, Path(os.environ.get("RUNNER_TEMP", "/tmp"))
-    for x in listed:
-        url, s = x["url"], x["shelf"]
-        here.setdefault(s, None)
-        if here[s] is None: here[s] = shelf(s)
-        size, mark = about(url)
-        old = was.get(url)
-        if old and old["size"] == size and (not mark or old["sha256"] == mark) and all(here[s].get(n) == k for n, k in old["parts"]):
-            files[url] = old; print("here already:", x["name"], flush=True); continue
-        h, parts, cuts = hashlib.sha256(), [], list(range(0, size, PIECE)) + [size]
-        for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
-            name = x["name"] + (f".{i + 1}" if len(cuts) > 2 else ""); f = work / name; f.unlink(missing_ok=True)
-            piece(url, a, b, f, h)
-            for n in range(5):
-                up = gh("release", "upload", s, str(f), "--clobber")
-                if not up.returncode: break
-                print("   again:", up.stderr[-200:], flush=True); time.sleep(10 * (n + 1))
-            assert not up.returncode, up.stderr
-            f.unlink(); parts.append([name, b - a])
-        assert not mark or h.hexdigest() == mark, "not the maker's file: " + url
-        files[url] = {"size": size, "sha256": h.hexdigest(), "shelf": s, "parts": parts}; print(f"brought: {x['name']}, {size / 1e6:.1f} MB, {len(parts)} piece(s)", flush=True)
-        book.write_text(json.dumps({"files": {**was, **files}}, indent=1))
-    book.write_text(json.dumps({"files": files}, indent=1)); print(len(files), "files,", round(sum(f["size"] for f in files.values()) / 1e9, 1), "GB")
+    listed, book = json.loads((ROOT / "list.json").read_text()), ROOT / "places.json"; was = json.loads(book.read_text())["files"] if book.exists() else {}
+    if sys.argv[1] == "shelves":                               # the releases themselves, once, before the others start
+        for s in sorted({x["shelf"] for x in listed}): shelf(s)
+        big = [i for i, x in enumerate(listed) if x.get("mb", 0) > 300 or x["url"].endswith(".gguf")]; print("lanes=" + json.dumps([str(i) for i in big] + ["rest"])); return
+    if sys.argv[1] == "join":
+        files = {}; [files.update(json.loads(f.read_text())) for f in sorted(Path(sys.argv[2]).rglob("*.json"))]; missing = [x["name"] for x in listed if x["url"] not in files]
+        book.write_text(json.dumps({"files": {u: v for u, v in {**was, **files}.items() if u in {x["url"] for x in listed}}}, indent=1)); print(len(files), "files,", round(sum(f["size"] for f in files.values()) / 1e9, 1), "GB. Missing:", missing); return
+    big = json.loads(os.environ["LANES"]); mine = [x for i, x in enumerate(listed) if (str(i) == sys.argv[1] if sys.argv[1] != "rest" else str(i) not in big)]
+    here = {s: shelf(s) for s in {x["shelf"] for x in mine}}; out = {x["url"]: bring(x, here[x["shelf"]], was) for x in mine}
+    Path("done").mkdir(exist_ok=True); Path(f"done/{sys.argv[1]}.json").write_text(json.dumps(out))
 
 
 if __name__ == "__main__":

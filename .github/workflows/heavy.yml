@@ -6,22 +6,41 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: heavy
+concurrency: { group: heavy2, cancel-in-progress: false }
+env:
+  GH_TOKEN: ${{ github.token }}
 jobs:
-  bring:
+  shelves:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
-    env:
-      GH_TOKEN: ${{ github.token }}
+    outputs: { lanes: "${{ steps.s.outputs.lanes }}" }
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 heavy/bring.py
-      - if: always()
-        run: |
-          git config user.name "Thinker"
-          git config user.email "thinker@users.noreply.github.com"
-          git add heavy/places.json || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -m "Where the heavy files are"
-          git pull --rebase origin main
-          git push origin HEAD:main
+      - uses: actions/checkout@v5
+      - id: s
+        run: python3 heavy/bring.py shelves | tee -a $GITHUB_OUTPUT
+  bring:
+    needs: shelves
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: { lane: "${{ fromJSON(needs.shelves.outputs.lanes) }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - env: { LANES: "${{ needs.shelves.outputs.lanes }}" }
+        run: python3 heavy/bring.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v5
+        with: { name: "done-${{ matrix.lane }}", path: done, retention-days: 3 }
+  join:
+    needs: bring
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: done }
+      - run: |
+          python3 heavy/bring.py join done
+          git config user.name "Thinker"; git config user.email "thinker@users.noreply.github.com"
+          git add heavy/places.json; git diff --cached --quiet && exit 0
+          git commit -m "Where the heavy files are"; git pull --rebase origin main; git push origin HEAD:main
