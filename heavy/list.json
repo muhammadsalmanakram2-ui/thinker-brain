@@ -1,0 +1,282 @@
+[
+ {
+  "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-UD-Q4_K_XL.gguf",
+  "shelf": "brain-1",
+  "name": "Qwen3.5-2B-GGUF-Qwen3.5-2B-UD-Q4_K_XL.gguf",
+  "by": "Qwen3.5 by Alibaba Cloud, file by Unsloth",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-F16.gguf",
+  "shelf": "brain-1",
+  "name": "Qwen3.5-4B-GGUF-mmproj-F16.gguf",
+  "by": "Qwen3.5 by Alibaba Cloud, file by Unsloth",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "shelf": "brain-1",
+  "name": "Qwen3.5-4B-GGUF-Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "by": "Qwen3.5 by Alibaba Cloud, file by Unsloth",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/mmproj-F16.gguf",
+  "shelf": "brain-1",
+  "name": "Qwen3.5-9B-GGUF-mmproj-F16.gguf",
+  "by": "Qwen3.5 by Alibaba Cloud, file by Unsloth",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-UD-Q4_K_XL.gguf",
+  "shelf": "brain-1",
+  "name": "Qwen3.5-9B-GGUF-Qwen3.5-9B-UD-Q4_K_XL.gguf",
+  "by": "Qwen3.5 by Alibaba Cloud, file by Unsloth",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-base.en/resolve/main/config.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-base.en-config.json",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-base.en/resolve/main/tokenizer.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-base.en-tokenizer.json",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-base.en/resolve/main/vocabulary.txt",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-base.en-vocabulary.txt",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-base.en/resolve/main/model.bin",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-base.en-model.bin",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/config.json",
+  "shelf": "hearing-1",
+  "name": "parakeet-tdt-0.6b-v3-onnx-config.json",
+  "by": "Parakeet TDT 0.6B v3 by NVIDIA, file by istupakov",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/vocab.txt",
+  "shelf": "hearing-1",
+  "name": "parakeet-tdt-0.6b-v3-onnx-vocab.txt",
+  "by": "Parakeet TDT 0.6B v3 by NVIDIA, file by istupakov",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/nemo128.onnx",
+  "shelf": "hearing-1",
+  "name": "parakeet-tdt-0.6b-v3-onnx-nemo128.onnx",
+  "by": "Parakeet TDT 0.6B v3 by NVIDIA, file by istupakov",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/decoder_joint-model.int8.onnx",
+  "shelf": "hearing-1",
+  "name": "parakeet-tdt-0.6b-v3-onnx-decoder_joint-model.int8.onnx",
+  "by": "Parakeet TDT 0.6B v3 by NVIDIA, file by istupakov",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/encoder-model.int8.onnx",
+  "shelf": "hearing-1",
+  "name": "parakeet-tdt-0.6b-v3-onnx-encoder-model.int8.onnx",
+  "by": "Parakeet TDT 0.6B v3 by NVIDIA, file by istupakov",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/pyannote-segmentation-3.0/resolve/main/onnx/model.onnx",
+  "shelf": "hearing-1",
+  "name": "pyannote-segmentation-3.0-onnx-model.onnx",
+  "by": "pyannote segmentation 3.0",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/resolve/main/voxceleb_resnet34_LM.onnx",
+  "shelf": "hearing-1",
+  "name": "wespeaker-voxceleb-resnet34-LM-voxceleb_resnet34_LM.onnx",
+  "by": "WeSpeaker ResNet34",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/main/config.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-large-v3-turbo-config.json",
+  "by": "Whisper by OpenAI, file by dropbox-dash",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/main/tokenizer.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-large-v3-turbo-tokenizer.json",
+  "by": "Whisper by OpenAI, file by dropbox-dash",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/main/preprocessor_config.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-large-v3-turbo-preprocessor_config.json",
+  "by": "Whisper by OpenAI, file by dropbox-dash",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/main/vocabulary.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-large-v3-turbo-vocabulary.json",
+  "by": "Whisper by OpenAI, file by dropbox-dash",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/main/model.bin",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-large-v3-turbo-model.bin",
+  "by": "Whisper by OpenAI, file by dropbox-dash",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/config.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-small-config.json",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/tokenizer.json",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-small-tokenizer.json",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/vocabulary.txt",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-small-vocabulary.txt",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/model.bin",
+  "shelf": "hearing-1",
+  "name": "faster-whisper-small-model.bin",
+  "by": "Whisper by OpenAI, file by Systran",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/tokenizer.json",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-tokenizer.json",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/af_heart.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-af_heart.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/af_bella.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-af_bella.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/am_michael.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-am_michael.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/am_fenrir.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-am_fenrir.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/bf_emma.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-bf_emma.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/bm_george.bin",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-voices-bm_george.bin",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/onnx/model_quantized.onnx",
+  "shelf": "voice-1",
+  "name": "Kokoro-82M-v1.0-ONNX-onnx-model_quantized.onnx",
+  "by": "Kokoro 82M by hexgrad",
+  "licence": "Apache-2.0"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/tokenizer.json",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-tokenizer.json",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/embed_tokens_q4.onnx",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-embed_tokens_q4.onnx",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/embed_tokens_q4.onnx_data",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-embed_tokens_q4.onnx_data",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/language_model_q4.onnx",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-language_model_q4.onnx",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/language_model_q4.onnx_data",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-language_model_q4.onnx_data",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/conditional_decoder_q4.onnx",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-conditional_decoder_q4.onnx",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ },
+ {
+  "url": "https://huggingface.co/Masterx/chatterbox-nano-ONNX/resolve/dd54e272a5706eebebcd781d69cfb47463441218/onnx/conditional_decoder_q4.onnx_data",
+  "shelf": "voice-1",
+  "name": "chatterbox-nano-ONNX-onnx-conditional_decoder_q4.onnx_data",
+  "by": "Chatterbox by Resemble AI, file by Masterx",
+  "licence": "MIT"
+ }
+]
