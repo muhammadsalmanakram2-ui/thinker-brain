@@ -1,0 +1,18 @@
+name: Put the base on the shelf
+on:
+  push:
+    branches: [base]
+permissions:
+  contents: write
+jobs:
+  shelf:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat base/base-1.zip.* > base-1.zip
+          echo "$(cat base/sha256.txt)  base-1.zip" | sha256sum -c
+          gh release view base-1 -R "$GITHUB_REPOSITORY" || gh release create base-1 -R "$GITHUB_REPOSITORY" --title "Base" --notes "Python and llama.cpp for Windows, with the open parts that Thinker runs on. Their licences are inside, and in Licences.txt of every Thinker." --latest=false
+          gh release upload base-1 base-1.zip -R "$GITHUB_REPOSITORY" --clobber
